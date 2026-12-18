@@ -1,0 +1,15 @@
+# Raw Kaggle Olist CSVs (~240 MB duplicate copies) — download from Kaggle into olist-brazilian-ecommerce/data/
+olist-brazilian-ecommerce/
+
+# Generated orders.ndjson exceeds GitHub's 100 MB file limit (130.3 MB) — regenerate via: python scripts/etl_prepare_json.py
+DT01_Olist_MongoDB/data_json/orders.ndjson
+
+# Office lock files & Python / Jupyter caches
+~$*.pptx
+~$*.docx
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+Thumbs.db

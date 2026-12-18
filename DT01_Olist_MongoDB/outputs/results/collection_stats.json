@@ -1,0 +1,42 @@
+{
+  "database": "olist_bigdata_dt01",
+  "architecture": "Hybrid Document Model (nhúng order_items/order_payments/order_reviews trong orders; tham chiếu customers, products, sellers, geolocation)",
+  "collections": {
+    "customers": {
+      "documents": 99441,
+      "data_size_mb": 20.37,
+      "storage_size_mb": 0.0,
+      "avg_obj_size_bytes": 214,
+      "load_seconds": 2.63
+    },
+    "products": {
+      "documents": 32951,
+      "data_size_mb": 10.23,
+      "storage_size_mb": 0.0,
+      "avg_obj_size_bytes": 325,
+      "load_seconds": 0.69
+    },
+    "sellers": {
+      "documents": 3095,
+      "data_size_mb": 0.45,
+      "storage_size_mb": 0.0,
+      "avg_obj_size_bytes": 151,
+      "load_seconds": 0.06
+    },
+    "geolocation": {
+      "documents": 19011,
+      "data_size_mb": 2.81,
+      "storage_size_mb": 0.0,
+      "avg_obj_size_bytes": 155,
+      "load_seconds": 0.32
+    },
+    "orders": {
+      "documents": 99441,
+      "data_size_mb": 114.79,
+      "storage_size_mb": 17.75,
+      "avg_obj_size_bytes": 1210,
+      "load_seconds": 6.34
+    }
+  },
+  "elapsed_seconds": 18.07
+}

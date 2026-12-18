@@ -1,0 +1,105 @@
+{
+  "elapsed_seconds": 22.67,
+  "raw_tables_processed": 9,
+  "total_raw_records_all_tables": 1550922,
+  "total_duplicates_removed": 261831,
+  "collections_generated": {
+    "orders": 99441,
+    "customers": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "geolocation": 19011
+  },
+  "orders_delivery_audit": {
+    "late_delivery_convention": "So sánh theo ngày dương lịch (delivered_date > estimated_date) vì order_estimated_delivery_date trong Olist luôn có mốc giờ 00:00:00",
+    "null_date_columns_raw": {
+      "order_purchase_timestamp": 0,
+      "order_approved_at": 160,
+      "order_delivered_carrier_date": 1783,
+      "order_delivered_customer_date": 2965,
+      "order_estimated_delivery_date": 0
+    },
+    "delivered_missing_customer_date": 8,
+    "anomalous_delivery_before_purchase": 0,
+    "valid_delivered_orders_with_dates": 96470,
+    "late_delivered_orders": 6534,
+    "overall_late_rate_pct": 6.77,
+    "late_by_timestamp_orders": 7826,
+    "late_by_timestamp_rate_pct": 8.11,
+    "same_day_after_midnight_orders": 1292
+  },
+  "table_summary": [
+    {
+      "table": "product_category_name_translation",
+      "raw_rows": 71,
+      "clean_rows": 71,
+      "duplicates_removed": 0,
+      "nulls_handled": 0,
+      "notes": "Bổ sung 2 danh mục thiếu bản dịch: pc_gamer, portateis_cozinha_e_preparadores_de_alimentos"
+    },
+    {
+      "table": "olist_products_dataset",
+      "raw_rows": 32951,
+      "clean_rows": 32951,
+      "duplicates_removed": 0,
+      "nulls_handled": 610,
+      "notes": "Sửa tên cột lenght->length; gán 'unknown' cho 610 sản phẩm thiếu danh mục"
+    },
+    {
+      "table": "olist_geolocation_dataset",
+      "raw_rows": 1000163,
+      "clean_rows": 19011,
+      "duplicates_removed": 261831,
+      "nulls_handled": 25,
+      "notes": "Loại 261,831 dòng trùng và 25 tọa độ ngoại lai; gom theo 19,011 zip_prefix"
+    },
+    {
+      "table": "olist_customers_dataset",
+      "raw_rows": 99441,
+      "clean_rows": 99441,
+      "duplicates_removed": 0,
+      "nulls_handled": 0,
+      "notes": "Chuẩn hóa city/state/zip; 96,096 customer_unique_id"
+    },
+    {
+      "table": "olist_sellers_dataset",
+      "raw_rows": 3095,
+      "clean_rows": 3095,
+      "duplicates_removed": 0,
+      "nulls_handled": 0,
+      "notes": "Chuẩn hóa seller_city, seller_state, seller_zip_code_prefix"
+    },
+    {
+      "table": "olist_order_items_dataset",
+      "raw_rows": 112650,
+      "clean_rows": 112650,
+      "duplicates_removed": 0,
+      "nulls_handled": 0,
+      "notes": "Nhúng thành mảng order_items trong orders; chuẩn hóa shipping_limit_date"
+    },
+    {
+      "table": "olist_order_payments_dataset",
+      "raw_rows": 103886,
+      "clean_rows": 103886,
+      "duplicates_removed": 0,
+      "nulls_handled": 0,
+      "notes": "Nhúng thành mảng order_payments trong orders"
+    },
+    {
+      "table": "olist_order_reviews_dataset",
+      "raw_rows": 99224,
+      "clean_rows": 99224,
+      "duplicates_removed": 0,
+      "nulls_handled": 145903,
+      "notes": "Chuẩn hóa ngày đánh giá; thay comment rỗng bằng ''; nhúng vào orders"
+    },
+    {
+      "table": "olist_orders_dataset",
+      "raw_rows": 99441,
+      "clean_rows": 99441,
+      "duplicates_removed": 0,
+      "nulls_handled": 4908,
+      "notes": "Chuẩn hóa 5 mốc ngày ISO-8601 UTC; 8 đơn delivered thiếu ngày giao; tính is_late_delivery theo ngày dương lịch (6,534/96,470 đơn trễ; 1,292 đơn giao đúng ngày hẹn sau 00:00)"
+    }
+  ]
+}

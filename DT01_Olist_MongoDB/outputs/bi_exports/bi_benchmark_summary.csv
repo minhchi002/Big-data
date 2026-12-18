@@ -1,0 +1,6 @@
+﻿benchmark_group,task_name,baseline_label,baseline_value,optimized_label,optimized_value,unit,speedup_ratio,extra_note
+Index Optimization (explain),Q1_Status_DateSort,COLLSCAN,210.0,IXSCAN,131.6,ms,1.6,"Docs: 99,441 -> 40,273 (-59.5%)"
+Index Optimization (explain),Q2_Late_Delivery_2018,COLLSCAN,128.2,IXSCAN,14.0,ms,9.16,"Docs: 99,441 -> 4,078 (-95.9%)"
+Index Optimization (explain),Q3_Item_Product_Multikey,COLLSCAN,165.4,IXSCAN,4.4,ms,37.59,"Docs: 99,441 -> 425 (-99.57%)"
+Index Optimization (explain),Q4_Customer_State_City,COLLSCAN,86.0,IXSCAN,32.8,ms,2.62,"Docs: 99,441 -> 15,540 (-84.37%)"
+RFM Computation,RFM_93K_Customers,MapReduce (JS Engine),6.6098,Aggregation Pipeline,2.023,sec,3.27,"93,358 customers; avg of 5 runs"

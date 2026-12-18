@@ -1,0 +1,281 @@
+{
+  "database": "olist_bigdata_dt01",
+  "top_product_id_tested": "aca2eb7d00ea1a7b8ebd4e68314663af",
+  "created_indexes": [
+    {
+      "collection": "orders",
+      "name": "idx_orders_status_purchase_ts",
+      "keys": "[('order_status', 1), ('order_purchase_timestamp', -1)]"
+    },
+    {
+      "collection": "orders",
+      "name": "idx_orders_status_late_ts",
+      "keys": "[('order_status', 1), ('is_late_delivery', 1), ('order_purchase_timestamp', -1)]"
+    },
+    {
+      "collection": "orders",
+      "name": "idx_orders_item_product_status",
+      "keys": "[('order_items.product_id', 1), ('order_status', 1)]"
+    },
+    {
+      "collection": "customers",
+      "name": "idx_customers_state_city",
+      "keys": "[('customer_state', 1), ('customer_city', 1)]"
+    },
+    {
+      "collection": "orders",
+      "name": "idx_orders_customer_id",
+      "keys": "[('customer_id', 1)]"
+    },
+    {
+      "collection": "orders",
+      "name": "idx_orders_customer_unique_id",
+      "keys": "[('customer_unique_id', 1)]"
+    },
+    {
+      "collection": "orders",
+      "name": "idx_orders_item_seller_id",
+      "keys": "[('order_items.seller_id', 1)]"
+    },
+    {
+      "collection": "products",
+      "name": "idx_products_category_en",
+      "keys": "[('product_category_name_english', 1)]"
+    },
+    {
+      "collection": "customers",
+      "name": "idx_customers_unique_id",
+      "keys": "[('customer_unique_id', 1)]"
+    }
+  ],
+  "comparison": [
+    {
+      "query_id": "Q1_Status_DateSort",
+      "collection": "orders",
+      "description": "Lọc đơn delivered trong nửa đầu 2018 và sắp xếp giảm dần theo ngày mua",
+      "compound_index": "[('order_status', 1), ('order_purchase_timestamp', -1)]",
+      "before_stage": "COLLSCAN",
+      "before_in_memory_sort": true,
+      "before_docs_examined": 99441,
+      "before_keys_examined": 0,
+      "before_exec_ms_avg": 210.0,
+      "after_stage": "IXSCAN",
+      "after_in_memory_sort": false,
+      "after_index_used": "idx_orders_status_purchase_ts",
+      "after_docs_examined": 40273,
+      "after_keys_examined": 40273,
+      "after_exec_ms_avg": 131.6,
+      "n_returned": 40273,
+      "docs_reduction_pct": 59.5,
+      "speedup_ratio": 1.6
+    },
+    {
+      "query_id": "Q2_Late_Delivery_2018",
+      "collection": "orders",
+      "description": "Truy vấn các đơn delivered bị giao trễ trong năm 2018",
+      "compound_index": "[('order_status', 1), ('is_late_delivery', 1), ('order_purchase_timestamp', -1)]",
+      "before_stage": "COLLSCAN",
+      "before_in_memory_sort": true,
+      "before_docs_examined": 99441,
+      "before_keys_examined": 0,
+      "before_exec_ms_avg": 128.2,
+      "after_stage": "IXSCAN",
+      "after_in_memory_sort": false,
+      "after_index_used": "idx_orders_status_late_ts",
+      "after_docs_examined": 4078,
+      "after_keys_examined": 4078,
+      "after_exec_ms_avg": 14.0,
+      "n_returned": 4078,
+      "docs_reduction_pct": 95.9,
+      "speedup_ratio": 9.16
+    },
+    {
+      "query_id": "Q3_Item_Product_Multikey",
+      "collection": "orders",
+      "description": "Lọc đơn delivered chứa sản phẩm bán chạy nhất (aca2eb7d00...)",
+      "compound_index": "[('order_items.product_id', 1), ('order_status', 1)]",
+      "before_stage": "COLLSCAN",
+      "before_in_memory_sort": false,
+      "before_docs_examined": 99441,
+      "before_keys_examined": 0,
+      "before_exec_ms_avg": 165.4,
+      "after_stage": "IXSCAN",
+      "after_in_memory_sort": false,
+      "after_index_used": "idx_orders_item_product_status",
+      "after_docs_examined": 425,
+      "after_keys_examined": 425,
+      "after_exec_ms_avg": 4.4,
+      "n_returned": 425,
+      "docs_reduction_pct": 99.57,
+      "speedup_ratio": 37.59
+    },
+    {
+      "query_id": "Q4_Customer_State_City",
+      "collection": "customers",
+      "description": "Lọc khách hàng tại bang SP và thành phố sao paulo",
+      "compound_index": "[('customer_state', 1), ('customer_city', 1)]",
+      "before_stage": "COLLSCAN",
+      "before_in_memory_sort": false,
+      "before_docs_examined": 99441,
+      "before_keys_examined": 0,
+      "before_exec_ms_avg": 86.0,
+      "after_stage": "IXSCAN",
+      "after_in_memory_sort": false,
+      "after_index_used": "idx_customers_state_city",
+      "after_docs_examined": 15540,
+      "after_keys_examined": 15540,
+      "after_exec_ms_avg": 32.8,
+      "n_returned": 15540,
+      "docs_reduction_pct": 84.37,
+      "speedup_ratio": 2.62
+    }
+  ],
+  "before_raw": {
+    "Q1_Status_DateSort": {
+      "scan_type": "COLLSCAN",
+      "stage_chain": "SORT -> COLLSCAN",
+      "has_in_memory_sort": true,
+      "index_name": null,
+      "execution_time_ms": 195,
+      "total_docs_examined": 99441,
+      "total_keys_examined": 0,
+      "n_returned": 40273,
+      "execution_time_ms_avg": 210.0,
+      "execution_time_ms_runs": [
+        262,
+        199,
+        197,
+        197,
+        195
+      ]
+    },
+    "Q2_Late_Delivery_2018": {
+      "scan_type": "COLLSCAN",
+      "stage_chain": "SORT -> COLLSCAN",
+      "has_in_memory_sort": true,
+      "index_name": null,
+      "execution_time_ms": 129,
+      "total_docs_examined": 99441,
+      "total_keys_examined": 0,
+      "n_returned": 4078,
+      "execution_time_ms_avg": 128.2,
+      "execution_time_ms_runs": [
+        128,
+        125,
+        124,
+        135,
+        129
+      ]
+    },
+    "Q3_Item_Product_Multikey": {
+      "scan_type": "COLLSCAN",
+      "stage_chain": "COLLSCAN",
+      "has_in_memory_sort": false,
+      "index_name": null,
+      "execution_time_ms": 163,
+      "total_docs_examined": 99441,
+      "total_keys_examined": 0,
+      "n_returned": 425,
+      "execution_time_ms_avg": 165.4,
+      "execution_time_ms_runs": [
+        163,
+        162,
+        168,
+        171,
+        163
+      ]
+    },
+    "Q4_Customer_State_City": {
+      "scan_type": "COLLSCAN",
+      "stage_chain": "COLLSCAN",
+      "has_in_memory_sort": false,
+      "index_name": null,
+      "execution_time_ms": 85,
+      "total_docs_examined": 99441,
+      "total_keys_examined": 0,
+      "n_returned": 15540,
+      "execution_time_ms_avg": 86.0,
+      "execution_time_ms_runs": [
+        84,
+        86,
+        89,
+        86,
+        85
+      ]
+    }
+  },
+  "after_raw": {
+    "Q1_Status_DateSort": {
+      "scan_type": "IXSCAN",
+      "stage_chain": "FETCH -> IXSCAN",
+      "has_in_memory_sort": false,
+      "index_name": "idx_orders_status_purchase_ts",
+      "execution_time_ms": 122,
+      "total_docs_examined": 40273,
+      "total_keys_examined": 40273,
+      "n_returned": 40273,
+      "execution_time_ms_avg": 131.6,
+      "execution_time_ms_runs": [
+        157,
+        125,
+        121,
+        133,
+        122
+      ]
+    },
+    "Q2_Late_Delivery_2018": {
+      "scan_type": "IXSCAN",
+      "stage_chain": "FETCH -> IXSCAN",
+      "has_in_memory_sort": false,
+      "index_name": "idx_orders_status_late_ts",
+      "execution_time_ms": 13,
+      "total_docs_examined": 4078,
+      "total_keys_examined": 4078,
+      "n_returned": 4078,
+      "execution_time_ms_avg": 14.0,
+      "execution_time_ms_runs": [
+        15,
+        13,
+        13,
+        16,
+        13
+      ]
+    },
+    "Q3_Item_Product_Multikey": {
+      "scan_type": "IXSCAN",
+      "stage_chain": "FETCH -> IXSCAN",
+      "has_in_memory_sort": false,
+      "index_name": "idx_orders_item_product_status",
+      "execution_time_ms": 2,
+      "total_docs_examined": 425,
+      "total_keys_examined": 425,
+      "n_returned": 425,
+      "execution_time_ms_avg": 4.4,
+      "execution_time_ms_runs": [
+        13,
+        2,
+        3,
+        2,
+        2
+      ]
+    },
+    "Q4_Customer_State_City": {
+      "scan_type": "IXSCAN",
+      "stage_chain": "FETCH -> IXSCAN",
+      "has_in_memory_sort": false,
+      "index_name": "idx_customers_state_city",
+      "execution_time_ms": 33,
+      "total_docs_examined": 15540,
+      "total_keys_examined": 15540,
+      "n_returned": 15540,
+      "execution_time_ms_avg": 32.8,
+      "execution_time_ms_runs": [
+        39,
+        32,
+        30,
+        30,
+        33
+      ]
+    }
+  }
+}

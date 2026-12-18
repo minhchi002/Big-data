@@ -1,0 +1,39 @@
+{
+  "reference_snapshot_utc": "2018-08-30T15:00:37Z",
+  "customers_evaluated": 93358,
+  "iterations": 5,
+  "mapreduce": {
+    "runs_sec": [
+      8.0095,
+      6.8772,
+      6.2159,
+      5.7281,
+      6.2182
+    ],
+    "mean_sec": 6.6098,
+    "median_sec": 6.2182,
+    "min_sec": 5.7281,
+    "max_sec": 8.0095,
+    "std_sec": 0.8827
+  },
+  "aggregation": {
+    "runs_sec": [
+      2.5698,
+      1.9029,
+      1.7755,
+      1.9194,
+      1.9473
+    ],
+    "mean_sec": 2.023,
+    "median_sec": 1.9194,
+    "min_sec": 1.7755,
+    "max_sec": 2.5698,
+    "std_sec": 0.3127
+  },
+  "aggregation_speedup_vs_mapreduce": 3.27,
+  "cross_check_max_abs_diff": {
+    "recency_days": 0.010000000000047748,
+    "frequency": 0,
+    "monetary": 0.0
+  }
+}

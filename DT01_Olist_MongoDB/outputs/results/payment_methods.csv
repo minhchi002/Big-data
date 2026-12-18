@@ -1,0 +1,5 @@
+﻿transactions_count,payment_type,total_payment_value,avg_installments
+74586,credit_card,12101094.88,3.5
+19191,boleto,2769932.58,1.0
+5493,voucher,343013.19,1.0
+1486,debit_card,208421.12,1.0

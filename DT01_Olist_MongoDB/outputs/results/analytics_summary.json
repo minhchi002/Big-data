@@ -1,0 +1,17 @@
+{
+  "delivered_orders_analyzed": 96478,
+  "total_delivered_revenue_brl": 15419773.75,
+  "total_items_revenue_brl": 13221498.11,
+  "total_freight_brl": 2198275.64,
+  "overall_late_orders": 6534,
+  "overall_valid_delivered_with_dates": 96470,
+  "overall_late_rate_pct": 6.77,
+  "top_state": "SP",
+  "top_state_revenue_brl": 5769703.15,
+  "top_category": "health_beauty",
+  "top_category_revenue_brl": 1412089.53,
+  "rfm_customers_segmented": 93358,
+  "repeat_customers_count": 2801,
+  "repeat_customers_pct": 3.0,
+  "elapsed_seconds": 68.73
+}

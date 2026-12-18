@@ -1,0 +1,10 @@
+﻿table,raw_rows,clean_rows,duplicates_removed,nulls_handled,notes
+product_category_name_translation,71,71,0,0,"Bổ sung 2 danh mục thiếu bản dịch: pc_gamer, portateis_cozinha_e_preparadores_de_alimentos"
+olist_products_dataset,32951,32951,0,610,Sửa tên cột lenght->length; gán 'unknown' cho 610 sản phẩm thiếu danh mục
+olist_geolocation_dataset,1000163,19011,261831,25,"Loại 261,831 dòng trùng và 25 tọa độ ngoại lai; gom theo 19,011 zip_prefix"
+olist_customers_dataset,99441,99441,0,0,"Chuẩn hóa city/state/zip; 96,096 customer_unique_id"
+olist_sellers_dataset,3095,3095,0,0,"Chuẩn hóa seller_city, seller_state, seller_zip_code_prefix"
+olist_order_items_dataset,112650,112650,0,0,Nhúng thành mảng order_items trong orders; chuẩn hóa shipping_limit_date
+olist_order_payments_dataset,103886,103886,0,0,Nhúng thành mảng order_payments trong orders
+olist_order_reviews_dataset,99224,99224,0,145903,Chuẩn hóa ngày đánh giá; thay comment rỗng bằng ''; nhúng vào orders
+olist_orders_dataset,99441,99441,0,4908,"Chuẩn hóa 5 mốc ngày ISO-8601 UTC; 8 đơn delivered thiếu ngày giao; tính is_late_delivery theo ngày dương lịch (6,534/96,470 đơn trễ; 1,292 đơn giao đúng ngày hẹn sau 00:00)"

@@ -1,0 +1,11 @@
+﻿run,method,elapsed_sec
+1,MapReduce,8.0095
+1,Aggregation Pipeline,2.5698
+2,MapReduce,6.8772
+2,Aggregation Pipeline,1.9029
+3,MapReduce,6.2159
+3,Aggregation Pipeline,1.7755
+4,MapReduce,5.7281
+4,Aggregation Pipeline,1.9194
+5,MapReduce,6.2182
+5,Aggregation Pipeline,1.9473

@@ -1,0 +1,98 @@
+{
+  "orders_sample": {
+    "_id": "e6ce16cb79ec1d90b1da9085a6118aeb",
+    "customer_id": "494dded5b201313c64ed7f100595b95c",
+    "customer_unique_id": "f2a85dec752b8517b5e58a06ff3cd937",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-05-16T19:41:10Z",
+    "order_approved_at": "2017-05-16T19:50:18Z",
+    "order_delivered_carrier_date": "2017-05-18T11:40:40Z",
+    "order_delivered_customer_date": "2017-05-29T11:18:31Z",
+    "order_estimated_delivery_date": "2017-06-07T00:00:00Z",
+    "delivery_days": 12.65,
+    "delay_days": -9,
+    "is_late_delivery": false,
+    "is_late_timestamp": false,
+    "items_count": 2,
+    "items_revenue": 198.0,
+    "freight_total": 61.06,
+    "order_total_value": 259.06,
+    "payment_total": 259.06,
+    "avg_review_score": 1.0,
+    "order_items": [
+      {
+        "order_item_id": 1,
+        "product_id": "08574b074924071f4e201e151b152b4e",
+        "seller_id": "001cca7ae9ae17fb1caed9dfb1094831",
+        "shipping_limit_date": "2017-05-22T19:50:18Z",
+        "price": 99.0,
+        "freight_value": 30.53,
+        "item_total": 129.53
+      },
+      {
+        "order_item_id": 2,
+        "product_id": "08574b074924071f4e201e151b152b4e",
+        "seller_id": "001cca7ae9ae17fb1caed9dfb1094831",
+        "shipping_limit_date": "2017-05-22T19:50:18Z",
+        "price": 99.0,
+        "freight_value": 30.53,
+        "item_total": 129.53
+      }
+    ],
+    "order_payments": [
+      {
+        "payment_sequential": 1,
+        "payment_type": "credit_card",
+        "payment_installments": 1,
+        "payment_value": 259.06
+      }
+    ],
+    "order_reviews": [
+      {
+        "review_id": "15898b543726a832d4137fbef5d1d00e",
+        "review_score": 1,
+        "review_comment_title": "",
+        "review_comment_message": "Aguardando retorno da loja",
+        "review_creation_date": "2017-05-30T00:00:00Z",
+        "review_answer_timestamp": "2017-05-30T23:13:47Z"
+      }
+    ]
+  },
+  "customers_sample": {
+    "_id": "06b8999e2fba1a1fbc88172c00ba8bc7",
+    "customer_unique_id": "861eff4711a542e4b93843c6dd7febb0",
+    "customer_zip_code_prefix": "14409",
+    "customer_city": "franca",
+    "customer_state": "SP",
+    "region": "Southeast"
+  },
+  "products_sample": {
+    "_id": "1e9e8ef04dbcff4541ed26657ea517e5",
+    "product_category_name": "perfumaria",
+    "product_category_name_english": "perfumery",
+    "product_name_length": 40,
+    "product_description_length": 287,
+    "product_photos_qty": 1,
+    "product_weight_g": 225.0,
+    "product_length_cm": 16.0,
+    "product_height_cm": 10.0,
+    "product_width_cm": 14.0
+  },
+  "sellers_sample": {
+    "_id": "3442f8959a84dea7ee197c632cb2df15",
+    "seller_zip_code_prefix": "13023",
+    "seller_city": "campinas",
+    "seller_state": "SP",
+    "region": "Southeast"
+  },
+  "geolocation_sample": {
+    "_id": "01001",
+    "zip_code_prefix": "01001",
+    "avg_lat": -23.550227,
+    "avg_lng": -46.634039,
+    "city": "sao paulo",
+    "state": "SP",
+    "region": "Southeast",
+    "point_count": 11
+  }
+}

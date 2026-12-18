@@ -53,12 +53,12 @@
 
 ```mermaid
 flowchart LR
-    A["1. Kaggle Olist\n9 tệp CSV · 1.550.922 dòng"] --> B["2. ETL Python/Pandas\nLàm sạch · Chuẩn hóa ngày · Nhúng"]
-    B --> C["3. JSON (NDJSON)\n5 tệp dữ liệu chuẩn"]
-    C --> D["4. MongoDB 8.0\n5 Collection + Compound Index"]
-    D --> E["5. Aggregation Pipeline\n& MapReduce RFM"]
-    E --> F["6. PyMongo + Pandas\n4 CSV BI · 6 biểu đồ 300 DPI"]
-    F --> G["7. Looker Studio\n4 KPI · 4 biểu đồ · 5 bộ lọc"]
+    A["1. Kaggle Olist<br/>9 tệp CSV · 1.550.922 dòng"] --> B["2. ETL Python/Pandas<br/>Làm sạch · Chuẩn hóa ngày · Nhúng"]
+    B --> C["3. JSON (NDJSON)<br/>5 tệp dữ liệu chuẩn"]
+    C --> D["4. MongoDB 8.0<br/>5 Collection + Compound Index"]
+    D --> E["5. Aggregation Pipeline<br/>& MapReduce RFM"]
+    E --> F["6. PyMongo + Pandas<br/>4 CSV BI · 6 biểu đồ 300 DPI"]
+    F --> G["7. Looker Studio<br/>4 KPI · 4 biểu đồ · 5 bộ lọc"]
 ```
 
 ```text
